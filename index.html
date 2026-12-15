@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas!</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const overlay = document.getElementById('popupOverlay');
+            const closeBtn = document.getElementById('closePopupBtn');
+            const closeX = document.getElementById('closePopupX');
+            const popupTitle = document.getElementById('popupTitle');
+            const popupDescription = document.getElementById('popupDescription');
+            const popupTriggers = document.querySelectorAll('.popup-trigger');
+
+            function openPopup(event) {
+                event.preventDefault();
+
+                const trigger = event.currentTarget;
+                popupTitle.textContent = trigger.dataset.title || "Title";
+                popupDescription.textContent = trigger.dataset.description || "Description";
+
+                const sectionTitle = trigger.closest(".section").querySelector("h1");
+                sectionTitle.textContent = trigger.dataset.sectionTitle || "Clicked";
+
+                const sectionDesc = trigger.closest(".section").querySelector("p");
+                sectionDesc.textContent = trigger.dataset.sectionDescription || trigger.dataset.description;
+
+                overlay.classList.add("show");
+                overlay.setAttribute("aria-hidden", "false");
+            }
+
+            function closePopup(event) {
+                if (event) {
+                    event.preventDefault();
+                }
+
+                overlay.classList.remove('show');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+
+            popupTriggers.forEach(function (trigger) {
+                trigger.addEventListener('click', openPopup);
+            });
+
+            closeBtn.addEventListener('click', closePopup);
+            closeX.addEventListener('click', closePopup);
+
+            overlay.addEventListener('click', function (event) {
+                if (event.target === overlay) {
+                    closePopup();
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closePopup();
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Merry Christmas!</h1>
+    </header>
+    <a href="Download Management/index.html" class="button sticky">Go to Download Management</a>
+    <div class="section-container">
+        <div class="section">
+			<img class="section-image large" src="Images/Card.png">
+            <h1>Christmas Card</h1>
+            <p>Open to see contents</p>
+            <a
+              href="#"
+              class="button-special popup-trigger"
+              data-title="Merry Christmas (and happy birthday), Paul!"
+              data-description="Your birthday and Christmas are pretty close together, so I decided to combine them for this! We all are looking forward to you coming for a visit, and I hope we all have a good time! I am particularly looking forward to it as well because I enjoy talking to you about random stuff we’re both doing and catching up. I unfortunately don’t have a job (or otherwise any money coming in), so I can’t buy an item for you or anything, but I thought I’d make this for you! This is actually a little project that never got finished, so I am reusing it here since I am very pleased with how it turned out despite it not being done. I also remembered you did something similar for me when you made a webpage for me for my birthday, so I think you’d like this kind of thing! By the way, you can go to download management to download the webpage files or the PDF of the card, if you’d like!"
+              data-section-title="Merry Christmas (and happy birthday), Paul!"
+              data-section-description="Your birthday and Christmas are pretty close together, so I decided to combine them for this! We all are looking forward to you coming for a visit, and I hope we all have a good time! I am particularly looking forward to it as well because I enjoy talking to you about random stuff we’re both doing and catching up. I unfortunately don’t have a job (or otherwise any money coming in), so I can’t buy an item for you or anything, but I thought I’d make this for you! This is actually a little project that never got finished, so I am reusing it here since I am very pleased with how it turned out despite it not being done. I also remembered you did something similar for me when you made a webpage for me for my birthday, so I think you’d like this kind of thing! By the way, you can go to download management to download the webpage files or the PDF of the card, if you’d like!"
+            >
+              <span>Open</span>
+            </a>
+        </div>
+    </div>
+    <div id="popupOverlay" class="popup-overlay" aria-hidden="true">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+            <button id="closePopupX" class="popup-x" aria-label="Close popup">&times;</button>
+			<img class="section-image large margin-extra" src="Images/Card.png">
+            <h2 id="popupTitle">Title</h2>
+            <p id="popupDescription">Description</p>
+            <br/>
+            <a id="closePopupBtn" class="button">Close</a>
+        </div>
+    </div>
+    <!-- Testing, ignore
+    <div class="gradient-hover-test">
+        <span>Hover me to animate gradient</span>
+    </div> -->
+</body>
+</html>
